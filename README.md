@@ -6,10 +6,10 @@ i5-12450H / Intel UHD 48EU（`8086:46A3` rev 0x0C）/ macOS 26.7+ / OpenCore 1.0
 
 # USBMap（USB 端口映射）
 
-本 EFI 目前仍使用 `USBInjectAll` + `MacBookPro16,2` 机型端口表，与真机 2×USB-A + 2×USB-C 并不对应，建议先做一份 `USBMap.kext` 再使用。
+`USBInjectAll` 在 macOS 26 上已不再可靠，本分支已移除，`config.plist` 里只保留了一个**默认禁用的 `USBMap.kext` 占位条目**。在生成自己的 map 之前，USB 端口可能不全或速率不对。
 
 - 工具：[USBToolBox](https://github.com/USBToolBox/tool)（Windows / macOS 均可运行）
-- 生成后放入 `EFI/OC/Kexts`，在 `config.plist` 的 `Kernel → Add` 中启用 `USBMap.kext`、禁用 `USBInjectAll.kext`
+- 生成后把 `USBMap.kext` 放进 `EFI/OC/Kexts`，在 `config.plist` 的 `Kernel → Add` 中把 `USBMap.kext` 改为 `Enabled=true`
 - 具体制作方法待补充
 
 ## 本机配置
