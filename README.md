@@ -8,8 +8,10 @@ i5-12450H / Intel UHD 48EU（`8086:46A3` rev 0x0C）/ macOS 26.7+ / OpenCore 1.0
 
 `USBInjectAll` 在 macOS 26 上已不再可靠，本分支已移除，`config.plist` 里只保留了一个**默认禁用的 `USBMap.kext` 占位条目**。在生成自己的 map 之前，USB 端口可能不全或速率不对。
 
-- 工具：[USBToolBox](https://github.com/USBToolBox/tool)（Windows / macOS 均可运行）
+- **Windows**：[USBToolBox](https://github.com/USBToolBox/tool)（`Windows.exe`）
+- **macOS**：[USBMap](https://github.com/corpnewt/USBMap)（`USBMap.command`，已适配 macOS 26 的 key 变化）；USBToolBox 的最新 release 已不再提供 macOS 包，其 README 也建议 macOS 用户改用 USBMap
 - 生成后把 `USBMap.kext` 放进 `EFI/OC/Kexts`，在 `config.plist` 的 `Kernel → Add` 中把 `USBMap.kext` 改为 `Enabled=true`
+- 用 USBToolBox 时需选择 native Apple kexts 方式，产出的文件名才是 `USBMap.kext`；若选了 USBToolBox 自己的 kext，则要改成 `USBToolBox.kext` 并额外放入对应 kext
 - 具体制作方法待补充
 
 ## 本机配置
