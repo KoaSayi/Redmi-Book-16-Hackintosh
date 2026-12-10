@@ -51,10 +51,9 @@ EFI\
 ├── BOOT\                                   BOOTx64.efi
 └── OC\                                     OpenCore 1.0.8
     ├── ACPI\                               16 个 SSDT
-    ├── Kexts\                              22 个
+    ├── Kexts\                              24 个
     ├── Drivers\                            HfsPlus、OpenRuntime
     └── config.plist
-WhateverXe.kext                             成果二进制（可直接替换进 EFI\OC\Kexts）
 ```
 
 ## 怎么用
@@ -64,11 +63,14 @@ WhateverXe.kext                             成果二进制（可直接替换进
 
 ## 显卡加速
 
-本机 GPU 的加速来自 WhateverXe。EFI 只负责让系统启动并点亮 framebuffer，真正的加速由 `WhateverXe Graphics` 包提供：
+本机 GPU 的加速来自 WhateverXe。EFI 负责启动、`WhateverXe.kext`（0.8.7）与 `AMFIAnchor` 信任链，真正的图形驱动由 `WhateverXe Graphics` 包提供：
 
-1. 装完 macOS 26.7 后安装 `WhateverXe Graphics` 包（它自行安装到 `/Library` 并重建 AuxKC，**不需要 OCLP**）
-2. 重启，确认 `kextstat | grep -i TGLCompat` 有输出
-3. 每次 26.x 小版本更新后重装该包（`/Library` 里的驱动会被 AuxKC 作废）
+1. 确认系统为 **macOS 26.7 或更新**（26.0–26.6 不支持）
+2. 安装 **WhateverXe Graphics 0.4.6**（配套 0.8.7，不要混用旧包），它自行安装到 `/Library` 并重建 AuxKC，**不需要 OCLP**
+3. 重启，`ioreg -r -c AMFIAnchor -l` 里 `InstallStatus` 应为 1；`kextstat | grep -i TGLCompat` 有输出
+4. 每次 26.x 小版本更新后重装该包（`/Library` 里的驱动会被 AuxKC 作废）
+
+EFI 里的 AMFI 组件是 `AMFIAnchor.kext` + `AMFIAnchorInjector.kext`（0.1.2），不再使用 `AMFIPass`。如果黑屏，先用 `WhateverXe Graphics` 仓库的 `uninstall.sh` 卸载图形包再排查。
 
 ## 暂时无法使用的
 
